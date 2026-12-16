@@ -9,6 +9,7 @@ import subprocess
 from datetime import datetime
 
 from plugins.minidump_Parser_qcm6125.minidump.ramparse_command import build_ramparse_command
+from plugins.minidump_Parser_qcm6125.minidump.console_runner import run_in_console
 
 from PyQt6.QtCore import Qt, QPoint, QSize, QUrl, QRect, QPropertyAnimation, pyqtSignal, QObject
 from PyQt6.QtGui import QIcon, QFont, QColor, QPainter
@@ -186,15 +187,23 @@ class Worker(QThread):
 
     def run(self):
         logger.info("Worker Thread ID: {}".format(QThread.currentThreadId()))
-        creationflags = subprocess.CREATE_NEW_CONSOLE if self.show_terminal else subprocess.CREATE_NO_WINDOW
-
         try:
             commands = self.commands() if callable(self.commands) else self.commands
+            if self.show_terminal:
+                for command in commands:
+                    logger.info("Run command: {}".format(subprocess.list2cmdline(command)))
+                returncode = run_in_console(commands, self.env)
+                if returncode:
+                    logger.error("Command failed (exit {})".format(returncode))
+                    self.signal.emit("ERROR:退出码 {}".format(returncode))
+                    return
+                self.signal.emit("SUCCESS")
+                return
+
             for command in commands:
                 logger.info("Run command: {}".format(subprocess.list2cmdline(command)))
-                result = subprocess.run(command, env=self.env, creationflags=creationflags,
-                                        capture_output=not self.show_terminal, text=not self.show_terminal,
-                                        errors='replace' if not self.show_terminal else None)
+                result = subprocess.run(command, env=self.env, creationflags=subprocess.CREATE_NO_WINDOW,
+                                        capture_output=True, text=True, errors='replace')
                 if result.returncode != 0:
                     logger.error("Command failed (exit {}): {}".format(
                         result.returncode, ((result.stdout or '') + (result.stderr or ''))[-6000:]))
