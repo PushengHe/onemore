@@ -62,6 +62,15 @@
     "zip_url": "https://raw.githubusercontent.com/PushengHe/onemore/refs/heads/master/release/Linux_Ramdump_Parser.zip"
   },
   {
+    "name": "minidump_Parser",
+    "description": "高通 QCM 平台 minidump 拆分与 ELF 生成工具",
+    "version": "1.0.0",
+    "author": "heps",
+    "logo": "plugin_resources/logo/logo_Linux_Ramdump_Parser.png",
+    "entry": "plugin.py",
+    "zip_url": "https://raw.githubusercontent.com/PushengHe/onemore/refs/heads/master/release/minidump_Parser.zip"
+  },
+  {
     "name": "NOC_Debug",
     "description": "高通平台开发提供给研发人员进行NOC code解析的一个工具",
     "version": "1.0.0",
