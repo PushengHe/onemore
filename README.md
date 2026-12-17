@@ -1,25 +1,21 @@
 
-## 注意：
-
 # OneMore
 
 **A tool contains some useful tools. More than one!**
 
-OneMore is a desktop toolbox built with PyQt6. It brings commonly used Android, Qualcomm and MediaTek debugging utilities together in one application, with support for installing tools through the built-in plugin market.
+OneMore 是一个基于 PyQt6 的 Windows 桌面工具箱，整合 Android、Qualcomm 和 MediaTek 开发与调试工具，并通过内置插件市场按需安装和管理工具。
 
 ## 来源与致谢
 
 本项目 fork 自 [https://github.com/miniLQ/onemore](https://github.com/miniLQ/onemore)。
 
-感谢原项目 owner [miniLQ](https://github.com/miniLQ) 的开源工作和项目基础。
+感谢原项目作者 [miniLQ](https://github.com/miniLQ) 的开源工作和项目基础。
 
 ## 功能
 
-- 集成多种 Android、Qualcomm 和 MediaTek 工具
-- 通过插件市场安装和管理工具
-- 支持插件独立更新
-- 支持中英文界面
-- 支持 Windows 桌面环境
+- 集成 Android 镜像、Ramdump、Minidump、日志和崩溃分析等工具
+- 提供 Qualcomm 与 MediaTek 等平台的插件，工具可通过插件市场按需安装、更新或卸载
+- 支持中英文界面及 Windows 桌面环境
 
 ## 运行
 
@@ -30,21 +26,21 @@ pip install -r requirements.txt
 python main.py
 ```
 
-首次启动后，可以在插件市场中安装需要的工具。安装插件后请重启 OneMore，使插件生效。
+启动后，在插件市场浏览并安装需要的工具。部分插件依赖基础工具包（Tools），请先安装该工具包；安装或更新插件后，重启 OneMore 使其生效。
 
 ## 界面预览
 
-### 主界面
+### 高通工具列表
 
-![主界面](https://github.com/user-attachments/assets/83b3f799-cc0d-4757-9e02-bc1855d0e7b6)
+![OneMore 高通工具列表](docs/images/qualcomm-tools.png)
 
-### 工具界面
+### Linux Ramdump Parser
 
-![工具界面](https://github.com/user-attachments/assets/fcf6f851-38e6-4500-8755-1debb2057480)
+![Linux Ramdump Parser 工具界面](docs/images/linux-ramdump-parser.png)
 
 ### 插件市场
 
-<img width="1101" height="751" alt="插件市场" src="https://github.com/user-attachments/assets/7cc459cf-8092-43b1-819a-69ced2a18618" />
+![OneMore 插件市场](docs/images/plugin-market.png)
 
 ## 免责声明
 
